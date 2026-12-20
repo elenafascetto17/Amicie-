@@ -12,7 +12,7 @@ class PersonTile extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.lightyellow,
+        color: AppColors.lightYellow,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(

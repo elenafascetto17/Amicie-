@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+
+import 'theme.dart';
 import 'screens/suggestion_screen.dart';
 
 void main() => runApp(const AmicieApp());
@@ -10,10 +12,8 @@ class AmicieApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Amicie',
-      theme: ThemeData(colorSchemeSeed: Colors.orange, useMaterial3: true),
-      
+      theme: AppTheme.light,
       home: const SuggestionsScreen(),
-      
     );
   }
 }
