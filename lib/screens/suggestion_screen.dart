@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import '../data/sample_students.dart';
 import '../theme.dart';
 import '../widgets/person_tile.dart';
+import '../widgets/button.dart';
+import 'chats_screen.dart';
 
 class SuggestionsScreen extends StatelessWidget {
   const SuggestionsScreen({super.key});
@@ -35,7 +37,18 @@ class SuggestionsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            ElevatedButton(onPressed: () {}, child: const Text("Let's go")),
+            PillButton(
+              label: "Let's go",
+              background: AppColors.lightYellow,
+              foreground: AppColors.orange,
+              onPressed: () {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ChatsScreen()),
+                  (route) => false,
+                );
+              },
+            ),
             const SizedBox(height: 12),
           ],
         ),
