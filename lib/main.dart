@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-
+import 'screens/hobbies_screen.dart';
 import 'theme.dart';
-import 'screens/suggestion_screen.dart';
 
 void main() => runApp(const AmicieApp());
 
@@ -13,7 +12,7 @@ class AmicieApp extends StatelessWidget {
     return MaterialApp(
       title: 'Amicie',
       theme: AppTheme.light,
-      home: const SuggestionsScreen(),
+      home: const HobbiesScreen(),
     );
   }
 }

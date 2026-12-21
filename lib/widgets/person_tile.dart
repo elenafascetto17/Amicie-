@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 
-class PersonTile extends StatelessWidget {
+class PersonTile extends StatefulWidget {
   const PersonTile({super.key, required this.name});
 
-  final String name;            // dato che arriva da fuori
+  final String name;            
+  @override
+  State<PersonTile> createState() => _PersonTileState();
+}
 
+class _PersonTileState extends State<PersonTile> {
+  bool added = false;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -22,8 +27,15 @@ class PersonTile extends StatelessWidget {
             child: Icon(Icons.person, color: AppColors.white),
           ),
           const SizedBox(width: 12),
-          Expanded(child: Text(name)),
-          const Icon(Icons.add, color: AppColors.orange),
+          Expanded(child: Text(widget.name)),
+          IconButton(
+            icon: Icon(added ? Icons.check : Icons.add, color: AppColors.orange),
+            onPressed: () {
+              setState(() {
+                added = !added;
+              });
+            },
+          ),
         ],
       ),
     );
