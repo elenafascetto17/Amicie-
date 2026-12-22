@@ -5,6 +5,9 @@ import '../widgets/logo.dart';
 import '../widgets/button.dart';
 import '../widgets/hobby_card.dart';
 import 'suggestion_screen.dart';
+import '../data/database.dart';
+import '../data/session.dart';
+
 
 class HobbiesScreen extends StatefulWidget {
   const HobbiesScreen({super.key, required this.myCity});
@@ -71,12 +74,14 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
               label: 'Save information',
               background: AppColors.lightYellow,
               foreground: AppColors.orange,
-              onPressed: () {
+                            onPressed: () async {
                 if (selectedHobbies.isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Select at least one hobby')),
                   );
                 } else {
+                  await AppDatabase.saveHobbies(currentUserId, selectedHobbies);
+                  if (!context.mounted) return;
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) => SuggestionsScreen(myCity: widget.myCity, myHobbies: selectedHobbies)),

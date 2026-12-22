@@ -37,4 +37,32 @@ class AppDatabase {
     );
     return _db!;
   }
+
+  static Future<void> saveHobbies(int userId, Set<String> hobbies) async {
+    final db = await instance;
+    await db.delete('user_hobbies', where: 'user_id = ?', whereArgs: [userId]);
+    for (final hobby in hobbies) {
+      await db.insert('user_hobbies', {'user_id': userId, 'hobby': hobby});
+    }
+  }
+
+  static Future<void> addFriend(int userId, String friendName) async {
+    final db = await instance;
+    await db.insert('friends', {'user_id': userId, 'friend_name': friendName});
+  }
+
+  static Future<void> removeFriend(int userId, String friendName) async {
+    final db = await instance;
+    await db.delete(
+      'friends',
+      where: 'user_id = ? AND friend_name = ?',
+      whereArgs: [userId, friendName],
+    );
+  }
+
+    static Future<List<String>> getFriends(int userId) async {
+    final db = await instance;
+    final rows = await db.query('friends', where: 'user_id = ?', whereArgs: [userId]);
+    return rows.map((row) => row['friend_name'] as String).toList();
+  }
 }
