@@ -3,7 +3,7 @@ import '../data/sample_students.dart';
 import '../theme.dart';
 import '../widgets/person_tile.dart';
 import '../widgets/button.dart';
-import 'chats_screen.dart';
+import 'home_screen.dart';
 
 class SuggestionsScreen extends StatelessWidget {
     const SuggestionsScreen({
@@ -69,7 +69,7 @@ class SuggestionsScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.pushAndRemoveUntil(
                   context,
-                  MaterialPageRoute(builder: (context) => const ChatsScreen()),
+                  MaterialPageRoute(builder: (context) => const HomeScreen()),
                   (route) => false,
                 );
               },
