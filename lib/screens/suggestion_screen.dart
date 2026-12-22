@@ -6,10 +6,27 @@ import '../widgets/button.dart';
 import 'chats_screen.dart';
 
 class SuggestionsScreen extends StatelessWidget {
-  const SuggestionsScreen({super.key});
+    const SuggestionsScreen({
+    super.key,
+    required this.myCity,
+    required this.myHobbies,
+  });
+
+  final String myCity;
+  final Set<String> myHobbies;
 
   @override
-  Widget build(BuildContext context) {
+    Widget build(BuildContext context) {
+    final sameCity = sampleStudents
+      .where((student) => student.city == myCity)
+      .toList();
+
+    final matches = sameCity
+        .where((student) => student.hobbies.any((h) => myHobbies.contains(h)))
+        .toList();
+
+    final toShow = matches.isEmpty ? sameCity : matches;    
+
     return Scaffold(
       backgroundColor: AppColors.orange,
 
@@ -18,8 +35,9 @@ class SuggestionsScreen extends StatelessWidget {
           children: [
             Image.asset('assets/logo.png', height: 80, color: AppColors.white),
             const SizedBox(height: 12),
-            const Text(
-              "We've found some people with the same interests as you",
+            Text(matches.isEmpty
+                ? 'No one shares your interests yet, but here are other students in $myCity'
+                : "We've found some people with the same interests as you",
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: AppColors.white,
@@ -30,9 +48,9 @@ class SuggestionsScreen extends StatelessWidget {
             const SizedBox(height: 12),
             Expanded(
               child: ListView.builder(
-                itemCount: sampleStudents.length,
+                itemCount: toShow.length,
                 itemBuilder: (context, index) {
-                  return PersonTile(name: sampleStudents[index].name);
+                  return PersonTile(name: toShow[index].name);
                 },
               ),
             ),

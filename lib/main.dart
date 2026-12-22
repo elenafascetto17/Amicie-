@@ -12,7 +12,7 @@ class AmicieApp extends StatelessWidget {
     return MaterialApp(
       title: 'Amicie',
       theme: AppTheme.light,
-      home: const HobbiesScreen(),
+      home: const HobbiesScreen(myCity: 'Athens'),
     );
   }
 }

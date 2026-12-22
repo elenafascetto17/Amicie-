@@ -7,7 +7,9 @@ import '../widgets/hobby_card.dart';
 import 'suggestion_screen.dart';
 
 class HobbiesScreen extends StatefulWidget {
-  const HobbiesScreen({super.key});
+  const HobbiesScreen({super.key, required this.myCity});
+
+  final String myCity;
 
   @override
   State<HobbiesScreen> createState() => _HobbiesScreenState();
@@ -72,7 +74,7 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const SuggestionsScreen()),
+                  MaterialPageRoute(builder: (context) => SuggestionsScreen(myCity: widget.myCity, myHobbies: selectedHobbies)),
                 );
               },
             ),
