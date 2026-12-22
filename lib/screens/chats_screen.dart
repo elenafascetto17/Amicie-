@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import '../data/sample_students.dart';
 import '../theme.dart';
 import '../widgets/logo.dart';
 import '../widgets/avatar.dart';
+import '../data/database.dart';
+import '../data/session.dart';
 
 class ChatsScreen extends StatelessWidget {
   const ChatsScreen({super.key});
@@ -46,13 +47,29 @@ class ChatsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Expanded(
-              child: ListView.builder(
-                itemCount: sampleStudents.length,
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    leading: const PersonAvatar(size: 48),
-                    title: Text(sampleStudents[index].name),
-                    onTap: () {},
+              child: FutureBuilder<List<String>>(
+                future: AppDatabase.getFriends(currentUserId),
+                builder: (context, snapshot) {
+                  if (!snapshot.hasData) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  final friends = snapshot.data!;
+
+                  if (friends.isEmpty) {
+                    return const Center(
+                      child: Text('No friends yet: add someone with + !'),
+                    );
+                  }
+
+                  return ListView.builder(
+                    itemCount: friends.length,
+                    itemBuilder: (context, index) {
+                      return ListTile(
+                        leading: const PersonAvatar(size: 48),
+                        title: Text(friends[index]),
+                        onTap: () {},
+                      );
+                    },
                   );
                 },
               ),
