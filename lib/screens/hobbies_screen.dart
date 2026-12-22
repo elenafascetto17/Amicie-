@@ -72,10 +72,16 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
               background: AppColors.lightYellow,
               foreground: AppColors.orange,
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => SuggestionsScreen(myCity: widget.myCity, myHobbies: selectedHobbies)),
-                );
+                if (selectedHobbies.isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Select at least one hobby')),
+                  );
+                } else {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => SuggestionsScreen(myCity: widget.myCity, myHobbies: selectedHobbies)),
+                  );
+                }
               },
             ),
             const SizedBox(height: 12),

@@ -47,12 +47,19 @@ class SuggestionsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Expanded(
-              child: ListView.builder(
-                itemCount: toShow.length,
-                itemBuilder: (context, index) {
-                  return PersonTile(name: toShow[index].name);
-                },
-              ),
+              child: toShow.isEmpty
+                  ? Center(
+                      child: Text(
+                        'No students in $myCity yet',
+                        style: const TextStyle(color: AppColors.white),
+                      ),
+                    )
+                  : ListView.builder(
+                      itemCount: toShow.length,
+                      itemBuilder: (context, index) {
+                        return PersonTile(name: toShow[index].name);
+                      },
+                    ),
             ),
             const SizedBox(height: 12),
             PillButton(
