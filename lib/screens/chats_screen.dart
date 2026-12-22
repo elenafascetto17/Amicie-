@@ -5,9 +5,16 @@ import '../widgets/avatar.dart';
 import '../data/database.dart';
 import '../data/session.dart';
 
-class ChatsScreen extends StatelessWidget {
+class ChatsScreen extends StatefulWidget {
   const ChatsScreen({super.key});
 
+  @override
+  State<ChatsScreen> createState() => _ChatsScreenState();
+}
+
+class _ChatsScreenState extends State<ChatsScreen> {
+  String query = '';
+  final friendsFuture = AppDatabase.getFriends(currentUserId);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,6 +29,13 @@ class ChatsScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: TextField(
+                style: const TextStyle(color: AppColors.white),
+                cursorColor: AppColors.white,
+                onChanged: (value) {
+                  setState(() {
+                    query = value;
+                  });
+                },
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search, color: AppColors.white),
                   filled: true,
@@ -48,7 +62,7 @@ class ChatsScreen extends StatelessWidget {
             const SizedBox(height: 12),
             Expanded(
               child: FutureBuilder<List<String>>(
-                future: AppDatabase.getFriends(currentUserId),
+                future: friendsFuture,
                 builder: (context, snapshot) {
                   if (!snapshot.hasData) {
                     return const Center(child: CircularProgressIndicator());
@@ -61,12 +75,20 @@ class ChatsScreen extends StatelessWidget {
                     );
                   }
 
+                  final filtered = friends
+                     .where((name) => name.toLowerCase().contains(query.toLowerCase()))
+                     .toList();
+
+                  if (filtered.isEmpty) {
+                    return Center(child: Text('No friends match "$query"'));
+                  }
+
                   return ListView.builder(
-                    itemCount: friends.length,
+                    itemCount: filtered.length,
                     itemBuilder: (context, index) {
                       return ListTile(
                         leading: const PersonAvatar(size: 48),
-                        title: Text(friends[index]),
+                        title: Text(filtered[index]),
                         onTap: () {},
                       );
                     },
