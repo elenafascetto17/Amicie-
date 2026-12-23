@@ -48,6 +48,7 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
                     crossAxisCount: 2,
                     mainAxisSpacing: 12,
                     crossAxisSpacing: 12,
+                    childAspectRatio: 1.4,
                   ),
                   itemCount: allHobbies.length,
                   itemBuilder: (context, index) {
