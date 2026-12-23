@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../theme.dart';
 import '../data/hobbies.dart';
 import '../widgets/logo.dart';
@@ -7,7 +8,6 @@ import '../widgets/hobby_card.dart';
 import 'suggestion_screen.dart';
 import '../data/database.dart';
 import '../data/session.dart';
-
 
 class HobbiesScreen extends StatefulWidget {
   const HobbiesScreen({super.key, required this.myCity});
@@ -19,7 +19,7 @@ class HobbiesScreen extends StatefulWidget {
 }
 
 class _HobbiesScreenState extends State<HobbiesScreen> {
-  final selectedHobbies = <String>{};    
+  final selectedHobbies = <String>{};
 
   @override
   Widget build(BuildContext context) {
@@ -43,27 +43,34 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 12,
-                    crossAxisSpacing: 12,
-                    childAspectRatio: 1.4,
-                  ),
-                  itemCount: allHobbies.length,
-                  itemBuilder: (context, index) {
-                    final hobby = allHobbies[index];
-                    return HobbyCard(
-                      hobby: hobby,
-                      selected: selectedHobbies.contains(hobby.name),
-                      onTap: () {
-                        setState(() {
-                          if (selectedHobbies.contains(hobby.name)) {
-                            selectedHobbies.remove(hobby.name);
-                          } else {
-                            selectedHobbies.add(hobby.name);
-                          }
-                        });
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final cardWidth = (constraints.maxWidth - 12) / 2;
+                    final cardHeight = (constraints.maxHeight - 4 * 12) / 5;
+                    return GridView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 12,
+                        crossAxisSpacing: 12,
+                        childAspectRatio: cardWidth / cardHeight,
+                      ),
+                      itemCount: allHobbies.length,
+                      itemBuilder: (context, index) {
+                        final hobby = allHobbies[index];
+                        return HobbyCard(
+                          hobby: hobby,
+                          selected: selectedHobbies.contains(hobby.name),
+                          onTap: () {
+                            setState(() {
+                              if (selectedHobbies.contains(hobby.name)) {
+                                selectedHobbies.remove(hobby.name);
+                              } else {
+                                selectedHobbies.add(hobby.name);
+                              }
+                            });
+                          },
+                        );
                       },
                     );
                   },
@@ -75,7 +82,7 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
               label: 'Save information',
               background: AppColors.lightYellow,
               foreground: AppColors.orange,
-                            onPressed: () async {
+              onPressed: () async {
                 if (selectedHobbies.isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Select at least one hobby')),
@@ -85,7 +92,12 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
                   if (!context.mounted) return;
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => SuggestionsScreen(myCity: widget.myCity, myHobbies: selectedHobbies)),
+                    MaterialPageRoute(
+                      builder: (context) => SuggestionsScreen(
+                        myCity: widget.myCity,
+                        myHobbies: selectedHobbies,
+                      ),
+                    ),
                   );
                 }
               },

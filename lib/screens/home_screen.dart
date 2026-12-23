@@ -13,7 +13,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int currentIndex = 0;   
 
   final pages = [
-        const ChatsScreen(),
+    const ChatsScreen(),
     const Center(child: Text('Search - coming soon')),
     const Center(child: Text('Profile - coming soon')),
   ];
