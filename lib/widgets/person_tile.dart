@@ -2,11 +2,21 @@ import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import '../data/database.dart';
 import '../data/session.dart';
+import 'avatar.dart';
 
 class PersonTile extends StatefulWidget {
-  const PersonTile({super.key, required this.name});
+  const PersonTile({
+    super.key,
+    required this.name,
+    this.background = AppColors.lightYellow,
+    this.avatarColor = AppColors.orange,
+    this.avatarIconColor = AppColors.white,
+  });
 
-  final String name;            
+  final String name;
+  final Color background;
+  final Color avatarColor;
+  final Color avatarIconColor;           
   @override
   State<PersonTile> createState() => _PersonTileState();
 }
@@ -19,14 +29,15 @@ class _PersonTileState extends State<PersonTile> {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.lightYellow,
+        color: widget.background,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [
-          const CircleAvatar(
-            backgroundColor: AppColors.orange,
-            child: Icon(Icons.person, color: AppColors.white),
+          PersonAvatar(
+            size: 40,
+            background: widget.avatarColor,
+            foreground: widget.avatarIconColor,
           ),
           const SizedBox(width: 12),
           Expanded(child: Text(widget.name)),

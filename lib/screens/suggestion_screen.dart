@@ -57,7 +57,12 @@ class SuggestionsScreen extends StatelessWidget {
                   : ListView.builder(
                       itemCount: toShow.length,
                       itemBuilder: (context, index) {
-                        return PersonTile(name: toShow[index].name);
+                        return PersonTile(
+                          name: toShow[index].name,
+                          background: AppColors.white,
+                          avatarColor: AppColors.yellow,
+                          avatarIconColor: Colors.black,
+                        );
                       },
                     ),
             ),
