@@ -1,5 +1,7 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
+import '../models/student.dart';
+import 'sample_students.dart';
 
 class AppDatabase {
   static Database? _db;
@@ -33,9 +35,52 @@ class AppDatabase {
             friend_name TEXT
           )
         ''');
+
+        await db.insert('users', {
+          'name': 'Demo',
+          'username': 'demo',
+          'email': 'demo@amicie.app',
+          'password': 'demo',
+          'city': 'Athens',
+        });
+
+        for (final student in sampleStudents) {
+          final id = await db.insert('users', {
+            'name': student.name,
+            'city': student.city,
+          });
+        
+        for (final hobby in student.hobbies) {
+          await db.insert('user_hobbies', {'user_id': id, 'hobby': hobby});
+          }
+        }
       },
     );
     return _db!;
+  }
+
+  static Future<List<Student>> getStudentsInCity(String city, int excludeUserId) async {
+    final db = await instance;
+    final rows = await db.query(
+      'users',
+      where: 'city = ? AND id != ?',
+      whereArgs: [city, excludeUserId],
+    );
+
+    final students = <Student>[];
+    for (final row in rows) {
+      final hobbyRows = await db.query(
+        'user_hobbies',
+        where: 'user_id = ?',
+        whereArgs: [row['id']],
+      );
+      students.add(Student(
+        name: row['name'] as String,
+        city: row['city'] as String,
+        hobbies: hobbyRows.map((h) => h['hobby'] as String).toList(),
+      ));
+    }
+    return students;
   }
 
   static Future<void> saveHobbies(int userId, Set<String> hobbies) async {

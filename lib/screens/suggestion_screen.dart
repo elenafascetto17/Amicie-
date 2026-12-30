@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import '../data/sample_students.dart';
+import '../data/database.dart';
+import '../data/session.dart';
+import '../models/student.dart';
 import '../theme.dart';
 import '../widgets/person_tile.dart';
 import '../widgets/button.dart';
@@ -17,21 +19,26 @@ class SuggestionsScreen extends StatelessWidget {
 
   @override
     Widget build(BuildContext context) {
-    final sameCity = sampleStudents
-      .where((student) => student.city == myCity)
-      .toList();
-
-    final matches = sameCity
-        .where((student) => student.hobbies.any((h) => myHobbies.contains(h)))
-        .toList();
-
-    final toShow = matches.isEmpty ? sameCity : matches;    
-
-    return Scaffold(
+        return Scaffold(
       backgroundColor: AppColors.orange,
-
       body: SafeArea(
-        child: Column(
+        child: FutureBuilder<List<Student>>(
+          future: AppDatabase.getStudentsInCity(myCity, currentUserId),
+          builder: (context, snapshot) {
+            if (!snapshot.hasData) {
+              return const Center(
+                child: CircularProgressIndicator(color: AppColors.white),
+              );
+            }
+            final sameCity = snapshot.data!;
+
+            final matches = sameCity
+                .where((student) => student.hobbies.any((h) => myHobbies.contains(h)))
+                .toList();
+
+            final toShow = matches.isEmpty ? sameCity : matches;
+
+            return Column(
           children: [
             Image.asset('assets/logo.png', height: 80, color: AppColors.white),
             const SizedBox(height: 12),
@@ -81,7 +88,9 @@ class SuggestionsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
           ],
-        ),
+        );
+      },
+    ),
       ),
     );
   }
